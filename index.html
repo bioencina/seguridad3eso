@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Seguridad en la Red</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#dbeafe,#fef3c7,#dcfce7);
+    margin:0;
+    padding:20px;
+    color:#222;
+}
+
+.contenedor{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+    font-size:42px;
+}
+
+h2{
+    color:#2563eb;
+}
+
+.tarjeta{
+    background:white;
+    padding:25px;
+    margin:22px 0;
+    border-radius:22px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.caja{
+    background:#e0f2fe;
+    border:3px solid #38bdf8;
+    border-radius:18px;
+    padding:18px;
+    text-align:center;
+    font-size:18px;
+}
+
+.caja:nth-child(2){background:#dcfce7;border-color:#22c55e;}
+.caja:nth-child(3){background:#fef9c3;border-color:#eab308;}
+.caja:nth-child(4){background:#fce7f3;border-color:#ec4899;}
+.caja:nth-child(5){background:#ede9fe;border-color:#8b5cf6;}
+
+.destacado{
+    background:#fef08a;
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+}
+
+button{
+    padding:14px;
+    margin:8px 0;
+    font-size:18px;
+    font-weight:bold;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    background:#2563eb;
+    color:white;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.opcion{
+    width:100%;
+    background:#7c3aed;
+}
+
+.correcto{
+    background:#16a34a !important;
+}
+
+.incorrecto{
+    background:#dc2626 !important;
+}
+
+.puntos{
+    position:sticky;
+    top:10px;
+    background:#fef08a;
+    border:4px solid #eab308;
+    padding:14px;
+    border-radius:18px;
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+    z-index:10;
+}
+
+textarea,input,select{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border-radius:12px;
+    border:2px solid #93c5fd;
+    box-sizing:border-box;
+    margin:8px 0 18px;
+}
+
+textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.frase{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    margin:20px 0;
+}
+
+.letra{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    border:3px solid #38bdf8;
+    background:#e0f2fe;
+    line-height:40px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.espacio{
+    width:25px;
+}
+
+.teclado{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:7px;
+}
+
+.teclado button{
+    width:auto;
+    padding:10px 13px;
+}
+
+.caso{
+    background:#f3e8ff;
+    border-left:8px solid #9333ea;
+}
+
+.final{
+    background:#ecfccb;
+    border-left:8px solid #65a30d;
+}
+
+p,li{
+    font-size:18px;
+    line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>🛡️ Seguridad en la Red</h1>
+
+<div class="puntos">
+⭐ Puntos: <span id="puntos">0</span>
+</div>
+
+<div class="tarjeta">
+
+<h2>🌐 Resumen del tema</h2>
+
+<p>
+Internet nos permite estudiar, jugar, comprar, comunicarnos y trabajar.
+Pero también existen peligros y personas que intentan engañar, robar información
+o dañar dispositivos.
+</p>
+
+<div class="destacado">
+Usar Internet sin seguridad es como conducir sin cinturón.
+</div>
+
+<p>
+Por eso debemos:
+</p>
+
+<ul>
+<li>Usar programas seguros.</li>
+<li>Conocer los riesgos de Internet.</li>
+<li>Aplicar normas básicas de seguridad.</li>
+</ul>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>⚠️ Riesgos más frecuentes</h2>
+
+<div class="grid">
+
+<div class="caja">
+🦠 <strong>Virus</strong><br>
+Programa malicioso que daña el sistema.
+</div>
+
+<div class="caja">
+📧 <strong>Spam</strong><br>
+Mensajes engañosos o publicidad.
+</div>
+
+<div class="caja">
+💰 <strong>Fraude</strong><br>
+Intento de engañar para robar dinero.
+</div>
+
+<div class="caja">
+👤 <strong>Suplantación</strong><br>
+Hacerse pasar por otra persona.
+</div>
+
+<div class="caja">
+📱 <strong>Tecnoadicción</strong><br>
+Uso excesivo de tecnologías.
+</div>
+
+<div class="caja">
+😢 <strong>Ciberacoso</strong><br>
+Acoso a través de Internet.
+</div>
+
+<div class="caja">
+⚠️ <strong>Grooming</strong><br>
+Adulto que engaña a menores.
+</div>
+
+<div class="caja">
+📸 <strong>Sexting</strong><br>
+Enviar contenido sexual por Internet.
+</div>
+
+</div>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>🎮 Juego 1: Preguntas rápidas</h2>
+
+<p id="pregunta"></p>
+
+<button class="opcion" id="op1" onclick="responder(0)"></button>
+<button class="opcion" id="op2" onclick="responder(1)"></button>
+<button class="opcion" id="op3" onclick="responder(2)"></button>
+
+<p id="mensajePregunta"></p>
+
+<button onclick="nuevaPregunta()">Nueva pregunta</button>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>🎮 Juego 2: Adivina la frase</h2>
+
+<p>
+Pulsa letras para descubrir una frase sobre seguridad.
+</p>
+
+<div class="frase" id="frase"></div>
+
+<div class="teclado" id="teclado"></div>
+
+<p id="mensajeFrase"></p>
+
+<button onclick="nuevaFrase()">Nueva frase</button>
+
+</div>
+
+<div class="tarjeta caso">
+
+<h2>🧠 Casos prácticos</h2>
+
+<p><strong>Caso 1:</strong> Recibes un correo diciendo que has ganado un móvil gratis y te pide tu contraseña.</p>
+
+<select id="caso1" onchange="comprobarCaso(1)">
+<option value="">Elige</option>
+<option value="mal">Dar la contraseña.</option>
+<option value="bien">No confiar y borrar el mensaje.</option>
+<option value="mal">Enviar también el número de tarjeta.</option>
+</select>
+
+<p><strong>Caso 2:</strong> Una persona desconocida te escribe haciéndose pasar por un chico/a de tu edad y te pide fotos privadas.</p>
+
+<select id="caso2" onchange="comprobarCaso(2)">
+<option value="">Elige</option>
+<option value="mal">Mandar las fotos.</option>
+<option value="bien">Bloquear y avisar a un adulto.</option>
+<option value="mal">Dar tu dirección.</option>
+</select>
+
+<p><strong>Caso 3:</strong> Un amigo publica fotos tuyas para burlarse de ti constantemente.</p>
+
+<select id="caso3" onchange="comprobarCaso(3)">
+<option value="">Elige</option>
+<option value="mal">No pasa nada.</option>
+<option value="bien">Puede ser ciberacoso.</option>
+<option value="mal">Es un virus.</option>
+</select>
+
+<p id="mensajeCasos"></p>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>🔗 Relaciona conceptos</h2>
+
+<label>Virus</label>
+<select id="rel1" onchange="comprobarRelacion()">
+<option value="">Elige</option>
+<option value="virus">Programa malicioso</option>
+<option value="spam">Correo engañoso</option>
+<option value="grooming">Adulto que engaña a menores</option>
+</select>
+
+<label>Spam</label>
+<select id="rel2" onchange="comprobarRelacion()">
+<option value="">Elige</option>
+<option value="virus">Programa malicioso</option>
+<option value="spam">Correo engañoso</option>
+<option value="grooming">Adulto que engaña a menores</option>
+</select>
+
+<label>Grooming</label>
+<select id="rel3" onchange="comprobarRelacion()">
+<option value="">Elige</option>
+<option value="virus">Programa malicioso</option>
+<option value="spam">Correo engañoso</option>
+<option value="grooming">Adulto que engaña a menores</option>
+</select>
+
+<p id="mensajeRelacion"></p>
+
+</div>
+
+<div class="tarjeta">
+
+<h2>💭 Pensamiento crítico</h2>
+
+<label>Nombre del alumno/a:</label>
+<input type="text" id="nombre">
+
+<p>1. ¿Crees que pasamos demasiado tiempo conectados a Internet? Explica por qué.</p>
+<textarea id="r1"></textarea>
+
+<p>2. ¿Qué peligros crees que afectan más a los jóvenes?</p>
+<textarea id="r2"></textarea>
+
+<p>3. ¿Qué harías si un desconocido te pidiera información privada?</p>
+<textarea id="r3"></textarea>
+
+<p>4. ¿Por qué crees que algunas personas insultan o acosan más fácilmente en Internet?</p>
+<textarea id="r4"></textarea>
+
+<p>5. Escribe tres normas importantes para usar Internet de forma segura.</p>
+<textarea id="r5"></textarea>
+
+</div>
+
+<div class="tarjeta final">
+
+<h2>📥 Descargar actividad</h2>
+
+<button onclick="descargar()">Descargar respuestas</button>
+
+</div>
+
+</div>
+
+<script>
+
+let puntos = 0;
+
+function sumar(cantidad){
+
+    puntos += cantidad;
+
+    document.getElementById("puntos").textContent = puntos;
+}
+
+const preguntas = [
+
+{
+texto:"¿Qué es un virus?",
+opciones:[
+"Programa que daña el sistema",
+"Una red Wi-Fi",
+"Una contraseña"
+],
+correcta:0
+},
+
+{
+texto:"¿Qué es el spam?",
+opciones:[
+"Correo engañoso o publicidad",
+"Un antivirus",
+"Una página web"
+],
+correcta:0
+},
+
+{
+texto:"¿Qué significa suplantación de identidad?",
+opciones:[
+"Hacerse pasar por otra persona",
+"Borrar archivos",
+"Comprar por Internet"
+],
+correcta:0
+},
+
+{
+texto:"¿Qué es el grooming?",
+opciones:[
+"Adulto que engaña a menores",
+"Comprar videojuegos",
+"Un tipo de navegador"
+],
+correcta:0
+},
+
+{
+texto:"¿Qué es la tecnoadicción?",
+opciones:[
+"Uso excesivo de tecnologías",
+"Usar antivirus",
+"Conectarse a Wi-Fi"
+],
+correcta:0
+},
+
+{
+texto:"¿Qué es el ciberacoso?",
+opciones:[
+"Acosar a alguien por Internet",
+"Instalar un programa",
+"Actualizar el móvil"
+],
+correcta:0
+}
+
+];
+
+let preguntaActual;
+
+function nuevaPregunta(){
+
+preguntaActual = preguntas[Math.floor(Math.random()*preguntas.length)];
+
+document.getElementById("pregunta").textContent = preguntaActual.texto;
+
+document.getElementById("op1").textContent = preguntaActual.opciones[0];
+document.getElementById("op2").textContent = preguntaActual.opciones[1];
+document.getElementById("op3").textContent = preguntaActual.opciones[2];
+
+document.getElementById("op1").className = "opcion";
+document.getElementById("op2").className = "opcion";
+document.getElementById("op3").className = "opcion";
+
+document.getElementById("mensajePregunta").textContent = "";
+}
+
+function responder(numero){
+
+const botones = [
+document.getElementById("op1"),
+document.getElementById("op2"),
+document.getElementById("op3")
+];
+
+if(numero === preguntaActual.correcta){
+
+botones[numero].classList.add("correcto");
+
+document.getElementById("mensajePregunta").textContent = "✅ Correcto";
+
+sumar(10);
+
+}else{
+
+botones[numero].classList.add("incorrecto");
+
+document.getElementById("mensajePregunta").textContent = "❌ Incorrecto";
+
+}
+
+}
+
+const frases = [
+
+"NO COMPARTAS TUS CONTRASENAS",
+"EL SPAM PUEDE SER PELIGROSO",
+"LOS VIRUS DANAN EL SISTEMA",
+"LA PRIVACIDAD ES IMPORTANTE",
+"NO CONFIES EN DESCONOCIDOS",
+"USA INTERNET DE FORMA SEGURA"
+
+];
+
+let fraseActual = "";
+let letrasAdivinadas = [];
+
+function nuevaFrase(){
+
+fraseActual = frases[Math.floor(Math.random()*frases.length)];
+
+letrasAdivinadas = [];
+
+document.getElementById("mensajeFrase").textContent = "";
+
+crearTeclado();
+
+mostrarFrase();
+
+}
+
+function crearTeclado(){
+
+const letras = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+
+const teclado = document.getElementById("teclado");
+
+teclado.innerHTML = "";
+
+for(let letra of letras){
+
+const boton = document.createElement("button");
+
+boton.textContent = letra;
+
+boton.onclick = function(){
+
+probarLetra(letra, boton);
+
+};
+
+teclado.appendChild(boton);
+
+}
+
+}
+
+function mostrarFrase(){
+
+const contenedor = document.getElementById("frase");
+
+contenedor.innerHTML = "";
+
+for(let letra of fraseActual){
+
+if(letra === " "){
+
+const espacio = document.createElement("div");
+
+espacio.className = "espacio";
+
+contenedor.appendChild(espacio);
+
+}else{
+
+const casilla = document.createElement("div");
+
+casilla.className = "letra";
+
+casilla.textContent =
+letrasAdivinadas.includes(letra) ? letra : "";
+
+contenedor.appendChild(casilla);
+
+}
+
+}
+
+comprobarFraseCompleta();
+
+}
+
+function probarLetra(letra, boton){
+
+boton.disabled = true;
+
+if(fraseActual.includes(letra)){
+
+boton.classList.add("correcto");
+
+letrasAdivinadas.push(letra);
+
+document.getElementById("mensajeFrase").textContent =
+"✅ Letra correcta";
+
+sumar(5);
+
+}else{
+
+boton.classList.add("incorrecto");
+
+document.getElementById("mensajeFrase").textContent =
+"❌ Esa letra no aparece";
+
+}
+
+mostrarFrase();
+
+}
+
+function comprobarFraseCompleta(){
+
+let completa = true;
+
+for(let letra of fraseActual){
+
+if(letra !== " " &&
+!letrasAdivinadas.includes(letra)){
+
+completa = false;
+
+}
+
+}
+
+if(completa){
+
+document.getElementById("mensajeFrase").textContent =
+"🎉 Frase completada";
+
+sumar(20);
+
+}
+
+}
+
+let casosResueltos = {
+1:false,
+2:false,
+3:false
+};
+
+function comprobarCaso(numero){
+
+const valor =
+document.getElementById("caso"+numero).value;
+
+if(valor === "bien" && !casosResueltos[numero]){
+
+document.getElementById("mensajeCasos").textContent =
+"✅ Buen razonamiento";
+
+sumar(15);
+
+casosResueltos[numero] = true;
+
+}else if(valor === "mal"){
+
+document.getElementById("mensajeCasos").textContent =
+"❌ Revisa el caso";
+
+}
+
+}
+
+let relacionCorrecta = false;
+
+function comprobarRelacion(){
+
+const r1 = document.getElementById("rel1").value;
+const r2 = document.getElementById("rel2").value;
+const r3 = document.getElementById("rel3").value;
+
+if(r1==="virus" &&
+   r2==="spam" &&
+   r3==="grooming" &&
+   !relacionCorrecta){
+
+document.getElementById("mensajeRelacion").textContent =
+"✅ Relaciones correctas";
+
+sumar(20);
+
+relacionCorrecta = true;
+
+}
+
+}
+
+function descargar(){
+
+let nombre =
+document.getElementById("nombre").value.trim();
+
+if(nombre === ""){
+
+nombre = "alumno";
+
+}
+
+const contenido = `
+ACTIVIDAD SEGURIDAD EN LA RED
+
+Alumno/a: ${nombre}
+
+Puntos: ${puntos}
+
+========================
+CASOS PRÁCTICOS
+========================
+
+Caso 1:
+${document.getElementById("caso1").selectedOptions[0].text}
+
+Caso 2:
+${document.getElementById("caso2").selectedOptions[0].text}
+
+Caso 3:
+${document.getElementById("caso3").selectedOptions[0].text}
+
+========================
+PENSAMIENTO CRÍTICO
+========================
+
+1.
+${document.getElementById("r1").value}
+
+2.
+${document.getElementById("r2").value}
+
+3.
+${document.getElementById("r3").value}
+
+4.
+${document.getElementById("r4").value}
+
+5.
+${document.getElementById("r5").value}
+`;
+
+const archivo = new Blob([contenido], {
+type:"text/plain;charset=utf-8"
+});
+
+const enlace = document.createElement("a");
+
+enlace.href = URL.createObjectURL(archivo);
+
+enlace.download =
+"seguridad_red_" +
+nombre.replaceAll(" ","_") +
+".txt";
+
+enlace.click();
+
+URL.revokeObjectURL(enlace.href);
+
+}
+
+nuevaPregunta();
+nuevaFrase();
+
+</script>
+
+</body>
+</html>
